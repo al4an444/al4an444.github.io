@@ -15,11 +15,7 @@ export interface Finding {
   links?: FindingLink[];
 }
 
-// Only three findings are surfaced. grpc-go is public, so it carries full
-// detail and links. The NVIDIA and Microsoft reports are non-public and
-// unresolved — kept deliberately high-level (vendor · program · severity ·
-// status), with no titles, technique, CWE, CVSS vector or PoC, in line with
-// responsible disclosure.
+// Only findings whose fix is public are listed, at the level of that public fix.
 //
 // `payout` is only ever set on a RESOLVED, PUBLIC finding where the award was
 // actually paid. Never on an open report: the award is undecided (so a figure
@@ -44,15 +40,6 @@ export const findings: Finding[] = [
         label: 'Release notes, credited',
       },
     ],
-  },
-  {
-    project: 'NVIDIA · Public Bug Bounty / PSIRT',
-    title: 'High-severity vulnerability',
-    severity: 'High severity',
-    status: 'Reproduced & under review',
-    statusKind: 'reported',
-    summary:
-      "Confirmed and reproduced by NVIDIA's security team and now under active review. Details are withheld pending resolution, in line with responsible disclosure.",
   },
   {
     project: 'Microsoft · Azure msi-acrpull',

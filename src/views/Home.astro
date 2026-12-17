@@ -8,14 +8,8 @@ import T from '../components/T.astro';
 import { es } from '../i18n/es';
 import { langFromUrl, localize } from '../i18n/lang';
 
-// DISCLOSURE RULE — the whole reason this file is shaped the way it is.
-// Fixed findings whose fix is public (Google x2, Microsoft) carry full detail.
-// The NVIDIA report is open, so it carries vendor · severity · status and NOTHING ELSE:
-// no project, component, vulnerability class, CWE, CVSS vector, PoC, identifier
-// — and no bounty figure, because the award is undecided and the amount itself
-// narrows the vendor's published table toward the impact class being withheld.
-// The redaction bars below are EMPTY ELEMENTS. The withheld text is not in this
-// file, not in the DOM and not in the bundle. Keep it that way.
+// DISCLOSURE RULE: only findings whose fix is public are listed here, and each
+// carries detail at the level of that public fix.
 const findings = [
   {
     no: '01',
@@ -68,17 +62,6 @@ const findings = [
     detail:
       "The ACR server field of an AcrPullBinding was not restricted to trusted registry domains, so the controller could send its Azure (ARM) bearer token to an attacker-controlled endpoint. Confirmed by MSRC and fixed by validating the server against allowed ACR suffixes.",
     links: [{ href: 'https://github.com/Azure/msi-acrpull/pull/129', label: 'PR #129' }],
-  },
-  {
-    no: '04',
-    vendor: 'NVIDIA',
-    scope: 'PSIRT · Public Bug Bounty',
-    severity: 'High',
-    status: 'Reproduced · under review',
-    fixed: false,
-    key: 'nvidia',
-    redacted: ['10ch', '15ch', '11ch'],
-    links: [],
   },
 ];
 
@@ -205,25 +188,9 @@ const profilePage = {
                 </div>
 
                 <div>
-                  {f.detail ? (
-                    <p class="ledger-detail"><T k={`find.${f.key}.detail`}>
-                      {f.detail}
-                    </T></p>
-                  ) : (
-                    <>
-                      {/* EMPTY bars. No text underneath — see the note at the
-                          top of this file. Widths are arbitrary and fixed so
-                          they leak nothing about what they stand for. */}
-                      <p class="redact-lines" aria-hidden="true">
-                        {f.redacted!.map((w) => (
-                          <span class="redact" style={`--w: ${w}`} />
-                        ))}
-                      </p>
-                      <p class="redact-note"><T k="findings.withheld">
-                        Withheld until the vendor publishes.
-                      </T></p>
-                    </>
-                  )}
+                  <p class="ledger-detail"><T k={`find.${f.key}.detail`}>
+                    {f.detail}
+                  </T></p>
 
                   {f.links.length > 0 && (
                     <div class="ledger-links">
@@ -244,11 +211,6 @@ const profilePage = {
             ))
           }
         </div>
-
-        <p class="t-data-sm findings-foot"><T k="findings.foot">
-          Open reports stay at vendor, severity and status. No component, no vulnerability class,
-          no identifier, no bounty figure.
-        </T></p>
       </div>
     </section>
 
@@ -506,18 +468,6 @@ const profilePage = {
     display: grid;
     gap: 0.35rem;
     align-content: start;
-  }
-
-  .redact-lines {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    margin-bottom: 0.9rem;
-  }
-
-  .findings-foot {
-    margin-top: 2rem;
-    max-width: 60ch;
   }
 
   /* The credit, set as an exhibit rather than a quote block. */

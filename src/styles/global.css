@@ -234,33 +234,6 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
- * REDACTION — the real thing.
- *
- * These bars are EMPTY ELEMENTS. There is no text under them, nothing in the
- * DOM, nothing in the bundle, nothing to reveal in DevTools. That is the whole
- * point: the withheld detail was never sent to the browser. Never "implement"
- * this by putting the real text in and covering it up.
- * ------------------------------------------------------------------------- */
-.redact {
-  display: inline-block;
-  vertical-align: baseline;
-  height: 1em;
-  background: var(--color-fg);
-  /* Widths are arbitrary and fixed — deliberately NOT proportional to any real
-     string, so the bar leaks nothing about the length of what it stands for. */
-  width: var(--w, 10ch);
-  user-select: none;
-}
-
-.redact-note {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-faint);
-}
-
-/* ---------------------------------------------------------------------------
  * FINDINGS TABLE — a ledger, flush left, ruled.
  * ------------------------------------------------------------------------- */
 .ledger {

@@ -35,16 +35,11 @@ export const es: Record<string, string> = {
   'find.microsoft.sev': 'Importante',
   'find.microsoft.detail':
     'El campo del servidor ACR de un AcrPullBinding no se limitaba a dominios de registro de confianza, así que el controlador podía enviar su token de Azure (ARM) a un endpoint controlado por un atacante. Confirmado por MSRC y corregido validando el servidor contra los sufijos de ACR permitidos.',
-  'find.nvidia.sev': 'Alta',
   'find.protobuf.sev': 'Denegación de servicio',
   'find.protobuf.detail':
     'El RecursionLimit de prototext se saltaba silenciosamente en la ruta de descarte de campos desconocidos: skipValue y skipMessageValue se llamaban recursivamente sin decrementarlo, así que mensajes desconocidos muy anidados abortaban el proceso con un desbordamiento de pila del que Go no se puede recuperar. Reporté el fallo y escribí el parche, integrado tras la revisión de los mantenedores de protobuf-go.',
   'find.protobuf.status': 'Integrado · master',
   'find.microsoft.status': 'Corregido',
-  'find.nvidia.status': 'Reproducido · bajo revisión',
-  'findings.withheld': 'Retenido hasta que el fabricante publique.',
-  'findings.foot':
-    'Los reportes abiertos se quedan en fabricante, severidad y estado. Sin componente, sin clase de vulnerabilidad, sin identificador, sin importe de recompensa.',
 
   // 02 · The credit
   // NOTE: `credit.quote` is a TRANSLATION of an English document Google
